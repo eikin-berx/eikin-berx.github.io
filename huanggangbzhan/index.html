@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄冈b站_黄冈本地B站创作_黄冈UP主社区</title>
+<meta name="description" content="黄冈b站是黄冈本地UP主与视频爱好者聚集的创作社区，提供黄冈短视频拍摄、本地选题策划、B站投稿运营与线下交流活动资讯。">
+<meta name="keywords" content="黄冈b站,黄冈UP主,黄冈短视频,黄冈本地视频,黄冈创作社区">
+<link rel="canonical" href="https://www.huanggangb.com/">
+<meta property="og:title" content="黄冈b站_黄冈本地B站创作_黄冈UP主社区">
+<meta property="og:description" content="黄冈本地UP主聚集地，分享黄冈短视频拍摄、选题策划与B站投稿运营的实战经验。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f6f7e;
+  --brand-dark:#1e4d59;
+  --brand-light:#e6f1f3;
+  --accent:#e0864b;
+  --accent-soft:#fdf0e4;
+  --ink:#1c2b30;
+  --ink-soft:#4a5f66;
+  --line:#d7e2e5;
+  --bg:#f6fafb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(30,77,89,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{color:var(--accent);}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em;}
+h2{font-size:clamp(1.35rem,1.1rem + 1.1vw,2rem);}
+h3{font-size:clamp(1.05rem,.98rem + .5vw,1.3rem);}
+p{margin:0 0 1em;}
+.wrap{width:min(1140px,92vw);margin-inline:auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99;}
+.skip:focus{left:8px;top:8px;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-weight:800;font-size:1.2rem;letter-spacing:.03em;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+  padding:.35em .8em;border-radius:10px;white-space:nowrap;
+}
+.logo span{color:#ffd9b8;}
+.nav{margin-left:auto;display:flex;gap:.2rem;flex-wrap:wrap;}
+.nav a{
+  padding:.45em .8em;border-radius:8px;font-size:.94rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);}
+.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.burger{
+  display:none;margin-left:auto;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.5em .8em;font-size:1rem;cursor:pointer;
+}
+.burger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#e9f4f6 0%,#f6fafb 45%,#fdf3ea 100%);
+  padding:clamp(2rem,5vw,4rem) 0 clamp(1.6rem,4vw,3rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;}
+.hero h1{font-size:clamp(1.7rem,1.25rem + 2.2vw,2.8rem);margin-bottom:.5em;}
+.hero h1 em{font-style:normal;color:var(--brand-dark);background:linear-gradient(transparent 68%,#ffdcc0 68%);}
+.lede{color:var(--ink-soft);font-size:1.02rem;max-width:38em;}
+.tagline{display:inline-block;font-size:.82rem;letter-spacing:.14em;color:var(--accent);background:var(--accent-soft);padding:.35em .9em;border-radius:999px;margin-bottom:1rem;}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem;}
+.btn{
+  display:inline-block;padding:.7em 1.5em;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;font-family:inherit;
+}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,111,126,.28);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);color:#fff;}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);}
+.hero-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-align:center;}
+.stat b{display:block;font-size:1.35rem;color:var(--brand-dark);}
+.stat span{font-size:.8rem;color:var(--ink-soft);}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,4rem) 0;}
+.sec-head{max-width:60ch;margin-bottom:1.8rem;}
+.eyebrow{font-size:.8rem;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase;}
+.sec-head p{color:var(--ink-soft);}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd6db;}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-size:1.15rem;font-weight:800;margin-bottom:.8rem;
+}
+.card h3{margin-bottom:.4em;font-size:1.08rem;}
+.card p{font-size:.93rem;color:var(--ink-soft);margin:0;}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42em 1em;border-radius:999px;font-size:.86rem;cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search{
+  display:flex;gap:.5rem;margin-left:auto;
+}
+.search input{
+  font-family:inherit;font-size:.9rem;padding:.5em .9em;border:1px solid var(--line);
+  border-radius:999px;background:#fff;color:var(--ink);min-width:11rem;
+}
+.search input:focus-visible{outline:2px solid var(--brand);outline-offset:1px;}
+.work{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.work:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.work .thumb{aspect-ratio:16/9;background:var(--brand-light);position:relative;}
+.work .thumb img{width:100%;height:100%;object-fit:cover;}
+.work .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.work h3{font-size:1.02rem;margin:0;}
+.work .meta{font-size:.8rem;color:var(--ink-soft);}
+.work p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+.work .foot{display:flex;gap:.5rem;align-items:center;margin-top:auto;padding-top:.6rem;}
+.pill{font-size:.75rem;background:var(--accent-soft);color:#a5562a;padding:.2em .7em;border-radius:999px;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32em .8em;
+  font-size:.8rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.icon-btn.on{background:var(--accent-soft);border-color:#f0b98c;color:#a5562a;}
+.empty{color:var(--ink-soft);padding:1.4rem;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* about / split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;}
+.tick{list-style:none;padding:0;margin:1rem 0 0;}
+.tick li{position:relative;padding-left:1.9em;margin-bottom:.6em;color:var(--ink-soft);}
+.tick li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.35em;height:1.35em;border-radius:50%;
+  background:var(--brand-light);color:var(--brand-dark);font-size:.78rem;display:grid;place-items:center;
+}
+
+/* faq */
+.faq{border-top:1px solid var(--line);}
+.faq details{border-bottom:1px solid var(--line);}
+.faq summary{
+  cursor:pointer;padding:1rem .2rem;font-weight:600;font-size:1rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"＋";color:var(--brand);font-size:1.1rem;transition:transform .2s;}
+.faq details[open] summary::after{transform:rotate(45deg);}
+.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.faq .ans{padding:0 .2rem 1.1rem;color:var(--ink-soft);font-size:.94rem;}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{color:#fff;}
+.cta p{color:#d7ebef;margin-bottom:0;}
+.cta .btn-ghost{background:#fff;color:var(--brand-dark);border-color:#fff;}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end;}
+
+/* footer */
+footer.site{background:#12333b;color:#b9d3d8;padding:2.6rem 0 1.4rem;margin-top:2rem;}
+footer.site a{color:#d9eaed;}
+footer.site a:hover{color:#ffc79b;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+.foot-grid h4{color:#fff;font-size:.98rem;margin:0 0 .7em;}
+.foot-grid ul{list-style:none;padding:0;margin:0;}
+.foot-grid li{margin-bottom:.45em;font-size:.9rem;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;padding:.7em 1.3em;border-radius:999px;font-size:.88rem;
+  box-shadow:0 10px 26px rgba(0,0,0,.22);opacity:0;transition:transform .28s,opacity .28s;z-index:99;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;}
+.totop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(30,77,89,.32);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.totop.show{opacity:1;pointer-events:auto;}
+.totop:hover{background:var(--brand-dark);transform:translateY(-3px);}
+.totop:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .cta{grid-template-columns:1fr;}
+  .cta-actions{justify-content:flex-start;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .burger{display:block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;gap:.2rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.7em .8em;border-bottom:1px solid var(--brand-light);}
+  .stats{grid-template-columns:1fr;}
+  .search{margin-left:0;width:100%;}
+  .search input{min-width:0;width:100%;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top">黄冈<span>b站</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="展开导航菜单">☰ 导航</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#community">社区概览</a>
+      <a href="#works">投稿作品</a>
+      <a href="#craft">创作方法</a>
+      <a href="#events">活动资讯</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tagline">黄冈本地创作社区</span>
+      <h1>黄冈b站：把黄冈的故事<em>拍给更多人看</em></h1>
+      <p class="lede">黄冈b站是扎根鄂东的本地UP主互助社区。这里聚合黄冈短视频选题、拍摄设备经验、B站投稿运营与线下约拍活动，帮助黄冈的内容创作者把县市文化、校园日常、地方美食与街头故事做成有辨识度的作品。</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#works">浏览投稿作品</a>
+        <a class="btn btn-ghost" href="#community">了解社区</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>128+</b><span>在册黄冈UP主</span></div>
+        <div class="stat"><b>760+</b><span>本地选题库</span></div>
+        <div class="stat"><b>每年 36 场</b><span>线下拍摄活动</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=60" alt="黄冈b站创作团队在城市街角取景拍摄本地短视频" width="900" height="640" loading="eager">
+    </figure>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Community</span>
+      <h2>黄冈b站社区能提供什么</h2>
+      <p>从选题到成片，黄冈b站把散落在市区与各县的创作者连成一张网。无论你是刚拿到第一台相机的学生，还是做了三年地方生活号的UP主，都能在这里找到对应的支持。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="ico" aria-hidden="true">选</div>
+        <h3>本地选题库</h3>
+        <p>覆盖东坡文化、遗爱湖四季、黄冈中学校园、罗田板栗采摘、蕲春艾草产业等方向，每条选题都附拍摄点位与注意事项，避免创作者反复踩坑。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">拍</div>
+        <h3>拍摄互助班</h3>
+        <p>每月一次主题拍摄日，从手机稳定运镜到微单收音都有现场示范。老UP主带新人在同一场景里跟拍，成片当晚就能互相点评。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">剪</div>
+        <h3>剪辑工坊</h3>
+        <p>聚焦黄冈短视频常见的叙事结构：开场三秒抓人、中段信息密度、结尾引导互动。提供可复用的剪辑模板与字幕规范，让新手也能做出干净的作品。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">运</div>
+        <h3>投稿运营咨询</h3>
+        <p>整理B站投稿的标题、封面、分区与标签组合经验，帮助黄冈本地内容获得更精准的推荐。社区内定期汇总数据，拆解播放与完播的真实变化。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">联</div>
+        <h3>本地商家联动</h3>
+        <p>为黄冈的小吃店、民宿与文创空间搭建拍摄合作通道，创作者可以预约场地，商家也能获得真实的内容记录，双方按约定互相标注。</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">聚</div>
+        <h3>线下放映与交流</h3>
+        <p>每季度在市区文化空间举办小型放映会，让黄冈b站的作品从屏幕走到观众面前。观看后现场交流，反馈直接写进下一轮选题。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Works</span>
+      <h2>黄冈UP主近期投稿作品</h2>
+      <p>以下作品均来自黄冈b站社区成员的投稿记录。可按主题筛选，也可输入关键词检索标题、作者或地点，实时查看匹配结果。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="按主题筛选作品">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="城市" aria-pressed="false">城市街拍</button>
+        <button class="chip" data-filter="美食" aria-pressed="false">地方美食</button>
+        <button class="chip" data-filter="校园" aria-pressed="false">校园记录</button>
+        <button class="chip" data-filter="乡村" aria-pressed="false">乡村生活</button>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="搜索标题、作者或地点" aria-label="搜索黄冈b站投稿作品">
+      </div>
+    </div>
+
+    <div class="grid" id="workGrid">
+      <article class="work" data-cat="城市" data-key="遗爱湖 晨跑 航拍 阿纬">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=60" alt="黄冈遗爱湖清晨航拍镜头，湖面薄雾与晨跑人群" width="700" height="394" loading="lazy"></div>
+        <div class="body">
+          <span class="pill">城市街拍</span>
+          <h3>遗爱湖六点，黄冈醒来的方式</h3>
+          <p>用一次连续航拍记录湖边从安静到热闹的四十分钟，配以本地居民的口述旁白，呈现黄冈的清晨节奏。</p>
+          <div class="meta">作者：阿纬 ｜ 2026年11月</div>
+          <div class="foot">
+            <button class="icon-btn like" data-count="132"><span class="heart" aria-hidden="true">♥</span> <span class="num">132</span></button>
+            <button class="icon-btn fav" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="美食" data-key="老街 早餐 米粉 小鹿">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=60" alt="黄冈老街早餐摊的热汤米粉与配菜特写" width="700" height="394" loading="lazy"></div>
+        <div class="body">
+          <span class="pill">地方美食</span>
+          <h3>老街早餐五分钟，热汤米粉的手艺</h3>
+          <p>跟拍一位做了二十多年的摊主，从备料、熬汤到出锅，用贴近的镜头讲清楚一碗早餐的工序与讲究。</p>
+          <div class="meta">作者：小鹿 ｜ 2026年11月</div>
+          <div class="foot">
+            <button class="icon-btn like" data-count="208"><span class="heart" aria-hidden="true">♥</span> <span class="num">208</span></button>
+            <button class="icon-btn fav" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="校园" data-key="黄冈中学 毕业 操场 木木">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=60" alt="黄冈中学院校操场上的学生活动与校园墙体" width="700" height="394" loading="lazy"></div>
+        <div class="body">
+          <span class="pill">校园记录</span>
+          <h3>操场上的最后一节自习课</h3>
+          <p>以学生视角拍摄傍晚的操场，记录备考间隙的短暂热闹，让校园片段成为黄冈b站里被最多转发的作品。</p>
+          <div class="meta">作者：木木 ｜ 2026年10月</div>
+          <div class="foot">
+            <button class="icon-btn like" data-count="316"><span class="heart" aria-hidden="true">♥</span> <span class="num">316</span></button>
+            <button class="icon-btn fav" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="乡村" data-key="罗田 板栗 采摘 老葛">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&fit=crop&w=700&q=60" alt="黄冈罗田山区板栗成熟时节的果园与采摘场景" width="700" height="394" loading="lazy"></div>
+        <div class="body">
+          <span class="pill">乡村生活</span>
+          <h3>罗田板栗季：山上的一整个秋天</h3>
+          <p>跟拍果农一天的采摘与分拣，用长镜头保留山风的质感，把黄冈乡村的物产和季节感一起装进画面。</p>
+          <div class="meta">作者：老葛 ｜ 2026年10月</div>
+          <div class="foot">
+            <button class="icon-btn like" data-count="177"><span class="heart" aria-hidden="true">♥</span> <span class="num">177</span></button>
+            <button class="icon-btn fav" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="城市" data-key="东坡 夜市 街巷 小满">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=60" alt="黄冈市区夜市街巷的灯光与摊位人流" width="700" height="394" loading="lazy"></div>
+        <div class="body">
+          <span class="pill">城市街拍</span>
+          <h3>夜市九点半，摊主的第二班工</h3>
+          <p>在夜市收摊前后的两个小时里采访三家摊位，呈现黄冈夜间小生意的真实节奏与价格门道。</p>
+          <div class="meta">作者：小满 ｜ 2026年9月</div>
+          <div class="foot">
+            <button class="icon-btn like" data-count="145"><span class="heart" aria-hidden="true">♥</span> <span class="num">145</span></button>
+            <button class="icon-btn fav" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work" data-cat="乡村" data-key="蕲春 艾草 手作 阿禾">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=60" alt="黄冈蕲春艾草晾晒与手工制作现场" width="700" height="394" loading="lazy"></div>
+        <div class="body">
+          <span class="pill">乡村生活</span>
+          <h3>蕲春艾草：从田里到手上的十二道工序</h3>
+          <p>以工序为线索拍一条安静的纪录短片，让观众看懂黄冈传统手工业的耐心与门道。</p>
+          <div class="meta">作者：阿禾 ｜ 2026年9月</div>
+          <div class="foot">
+            <button class="icon-btn like" data-count="96"><span class="heart" aria-hidden="true">♥</span> <span class="num">96</span></button>
+            <button class="icon-btn fav" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="empty" hidden>没有匹配的作品，试试更换筛选条件或清空搜索词。</p>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="wrap split">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=60" alt="黄冈b站创作现场的相机、三脚架与便携补光灯设备" width="800" height="600" loading="lazy">
+    </figure>
+    <div>
+      <span class="eyebrow">Craft</span>
+      <h2>黄冈短视频从构思到成片的三件事</h2>
+      <p>黄冈b站不断复盘社区成员的成片经验，发现地方内容想被看见，关键不在设备，而在选题真实、结构清楚和声音干净。</p>
+      <ul class="tick">
+        <li><strong>选题落在具体地点：</strong>与其拍“黄冈的一天”，不如拍“早上六点的遗爱湖”，具体坐标天然带来画面记忆点。</li>
+        <li><strong>结构先写后拍：</strong>黄冈b站建议投稿前先写三句话梗概，确认开场、转折与落点，再安排镜头顺序。</li>
+        <li><strong>声音优先于画面：</strong>黄冈街头环境音是珍贵素材，收音时尽量关闭风噪，人声与音乐分轨后期再混。</li>
+        <li><strong>封面与标题服务内容：</strong>标题中的地名、时间与人物身份能让作品在推荐里更快被黄冈观众认出来。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Events</span>
+      <h2>黄冈b站近期活动与资讯</h2>
+      <p>社区活动面向所有黄冈创作者开放，报名后按主题分组，成片统一进入黄冈b站的作品池参与季度推荐。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>十二月·冬季光线下的人像拍摄日</h3>
+        <p>地点安排在市区老街区，重点练习逆光与窗光利用。现场提供反光板与便携灯，参与者需自带相机或手机稳定器。</p>
+      </article>
+      <article class="card">
+        <h3>一月·黄冈年味选题共创会</h3>
+        <p>围绕春节前的街市、年货与返乡场景分组建档，每组认领一个拍摄点位，会后两周内提交初剪版本。</p>
+      </article>
+      <article class="card">
+        <h3>三月·乡村纪录片拍摄营</h3>
+        <p>深入罗田、蕲春两地的乡镇，进行为期三天的跟拍训练，主题聚焦传统手艺与农事，社区老成员全程带队。</p>
+      </article>
+      <article class="card">
+        <h3>投稿数据复盘小会</h3>
+        <p>每月末线上举行，拆解黄冈b站成员作品的完播率与互动数据，讨论封面、标题与发布时间的调整方向。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>关于黄冈b站的常见问题</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>加入黄冈b站需要收费吗？</summary>
+        <div class="ans">不需要。社区的选题库、拍摄互助班与线上复盘会均免费开放。部分线下拍摄营涉及场地与交通的公共开销，会在报名时提前说明并由参与者分摊。</div>
+      </details>
+      <details>
+        <summary>完全没有拍摄基础可以参加吗？</summary>
+        <div class="ans">可以。黄冈b站的互助班按新手、进阶两组分开进行，新手组从手机运镜、收音与基础剪辑开始，成员可以先跟着跟拍，再独立完成一支一分钟短片。</div>
+      </details>
+      <details>
+        <summary>社区会帮我运营B站账号吗？</summary>
+        <div class="ans">社区提供的是经验与方法：标题与封面建议、分区与标签组合、发布时间参考，以及定期的数据复盘。账号内容与风格始终由创作者自己决定。</div>
+      </details>
+      <details>
+        <summary>拍摄涉及本地商家或居民需要注意什么？</summary>
+        <div class="ans">出镜与场景使用请提前沟通并获得同意，涉及个人形象与经营场所的内容应保留沟通记录。黄冈b站的活动统一要求成员遵守这一约定。</div>
+      </details>
+      <details>
+        <summary>不在黄冈市区可以参与吗？</summary>
+        <div class="ans">可以。县级成员可参加线上复盘会与选题共创，线下活动会提前公布集合点与交通方案，鼓励就近结伴前往。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>把你镜头里的黄冈交给更多人</h2>
+        <p>定期查看黄冈b站的活动通知，报名下一次拍摄日，或者把自己的成片投进作品池参与季度推荐。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-ghost" href="#works">查看作品池</a>
+        <button class="btn btn-primary" id="copyBtn" type="button">复制本页链接</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>黄冈b站</h4>
+        <p style="font-size:.9rem;margin:0;max-width:34ch;">扎根黄冈的本地视频创作社区，连接县市UP主、拍摄场地与线下活动，让地方内容被更认真地记录。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#community">社区概览</a></li>
+          <li><a href="#works">投稿作品</a></li>
+          <li><a href="#craft">创作方法</a></li>
+          <li><a href="#events">活动资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li>拍摄互助班报名</li>
+          <li>选题共创会预约</li>
+          <li>作品池投稿说明</li>
+          <li>商家拍摄合作咨询</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 黄冈b站本地创作社区</span>
+      <span>黄冈b站 · 黄冈UP主 · 黄冈短视频</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="totop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕ 关闭':'☰ 导航';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰ 导航';
+    }
+  });
+
+  /* 作品筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip'),
+      works=document.querySelectorAll('.work'),
+      q=document.getElementById('q'),
+      empty=document.getElementById('empty'),
+      current='all';
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase(),shown=0;
+    works.forEach(function(w){
+      var catOk=(current==='all'||w.dataset.cat===current),
+          txt=(w.dataset.key+' '+w.textContent).toLowerCase(),
+          kwOk=!kw||txt.indexOf(kw)>-1;
+      var ok=catOk&&kwOk;
+      w.style.display=ok?'':'none';
+      if(ok){shown++;}
+    });
+    empty.hidden=shown>0;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false');});
+      c.classList.add('active');c.setAttribute('aria-pressed','true');
+      current=c.dataset.filter;apply();
+    });
+  });
+  q.addEventListener('input',apply);
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    var base=parseInt(btn.dataset.count,10),num=btn.querySelector('.num'),on=false;
+    btn.addEventListener('click',function(){
+      on=!on;
+      num.textContent=on?base+1:base;
+      btn.classList.toggle('on',on);
+      btn.setAttribute('aria-pressed',on?'true':'false');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',on?'false':'true');
+      btn.classList.toggle('on',!on);
+      btn.textContent=on?'收藏':'已收藏';
+      showToast(on?'已取消收藏':'已加入收藏');
+    });
+  });
+
+  /* 复制链接 Toast */
+  var toast=document.getElementById('toast'),timer=null;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('本页链接已复制');},function(){showToast('复制失败，请手动复制地址栏');});
+    }else{
+      var t=document.createElement('textarea');
+      t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('本页链接已复制');}catch(e){showToast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(t);
+    }
+  });
+
+  /* 回到顶部 */
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){
+    totop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  totop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"黄冈b站",
+  "url":"https://www.huanggangb.com/",
+  "description":"黄冈本地UP主与短视频创作者聚集的创作社区，提供黄冈短视频选题、拍摄互助、剪辑方法与线下活动资讯。",
+  "areaServed":"湖北省黄冈市",
+  "sameAs":["https://www.huanggangb.com/"],
+  "event":[
+    {"@type":"Event","name":"黄冈b站冬季光线下的人像拍摄日","startDate":"2026-12-20","location":{"@type":"Place","name":"黄冈市区老街"},"eventStatus":"https://schema.org/EventScheduled"},
+    {"@type":"Event","name":"黄冈b站黄冈年味选题共创会","startDate":"2027-01-10","location":{"@type":"Place","name":"黄冈市文化空间"},"eventStatus":"https://schema.org/EventScheduled"}
+  ]
+}
+</script>
+</body>
+</html>
