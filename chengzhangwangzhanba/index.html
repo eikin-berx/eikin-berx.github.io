@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成长网站_个人成长记录与习惯养成_终身学习成长平台</title>
+<meta name="description" content="成长网站是为个人与团队打造的成长记录平台，提供目标管理、习惯打卡、周复盘与阅读笔记，帮助你把每一次进步沉淀为可回看的成长档案。">
+<meta name="keywords" content="成长网站,个人成长,习惯养成,目标管理,复盘笔记,终身学习">
+<meta name="author" content="成长网站">
+<link rel="canonical" href="https://www.chengzhang.example/">
+<meta property="og:title" content="成长网站_个人成长记录与习惯养成_终身学习成长平台">
+<meta property="og:description" content="把每一次努力都记录下来：目标拆解、习惯打卡、周度复盘与笔记沉淀，一页看懂你的成长轨迹。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#134a47;
+  --brand-light:#e3f2f0;
+  --accent:#e8892b;
+  --ink:#1b2733;
+  --ink-soft:#4a5a68;
+  --line:#d8e3e1;
+  --bg:#f5f9f8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(19,74,71,.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.wrap{width:92%;max-width:1160px;margin:0 auto;}
+section{padding:3.2rem 0;}
+h1{font-size:2.1rem;line-height:1.3;margin:0 0 .8rem;}
+h2{font-size:1.55rem;margin:0 0 .5rem;color:var(--brand-dark);}
+h3{font-size:1.12rem;margin:0 0 .4rem;}
+p{margin:0 0 .9rem;color:var(--ink-soft);}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:1px;color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;}
+.logo span.mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#2fa39c);color:#fff;font-size:1rem;
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:.95rem;color:var(--brand-dark);cursor:pointer;
+}
+.site-nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;}
+.site-nav a{font-weight:600;font-size:.98rem;padding:.25rem 0;border-bottom:2px solid transparent;}
+.site-nav a:hover,.site-nav a.active{border-bottom-color:var(--accent);text-decoration:none;color:var(--brand-dark);}
+
+/* 首屏 */
+.hero{
+  background:linear-gradient(160deg,#e9f5f3 0%,#f5f9f8 55%,#eef4f9 100%);
+  padding:3.6rem 0 3rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;}
+.hero .eyebrow{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  padding:.25rem .8rem;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:.9rem;
+}
+.hero p.lead{font-size:1.06rem;color:var(--ink-soft);max-width:34em;}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem;}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:700;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-size:.98rem;
+}
+.btn-primary{background:var(--brand);color:#fff;}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none;color:#fff;transform:translateY(-2px);box-shadow:var(--shadow);}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);text-decoration:none;transform:translateY(-2px);}
+.hero-visual{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff;}
+.stat-row{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:1.8rem;}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-dark);}
+.stat small{color:var(--ink-soft);font-size:.85rem;}
+
+/* 通用卡片 */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 10px rgba(19,74,71,.05);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d8d4;}
+.card .icon{font-size:1.5rem;margin-bottom:.5rem;}
+.tag{
+  display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-light);border-radius:6px;padding:.1rem .55rem;margin-bottom:.5rem;
+}
+.section-head{max-width:44em;margin-bottom:1.6rem;}
+.section-head p{font-size:.98rem;}
+
+/* 功能筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;align-items:center;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.38rem 1rem;font-size:.88rem;cursor:pointer;
+  transition:all .18s ease;font-weight:600;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;margin-left:auto;
+  border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;background:#fff;
+}
+.search-box input{border:none;outline:none;font-size:.9rem;width:11rem;color:var(--ink);background:transparent;}
+.empty-hint{color:var(--ink-soft);font-size:.92rem;padding:1rem 0;}
+.card.hidden{display:none;}
+
+/* 打卡面板 */
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.habit-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;}
+.habit-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;transition:background .18s ease,border-color .18s ease;
+}
+.habit-list li.done{background:var(--brand-light);border-color:#a9d3ce;}
+.habit-list li span.name{font-weight:600;color:var(--ink);}
+.habit-btn{
+  border:1px solid var(--brand);background:#fff;color:var(--brand-dark);border-radius:999px;
+  padding:.25rem .85rem;font-size:.82rem;cursor:pointer;font-weight:700;transition:all .18s ease;
+}
+.habit-btn:hover{background:var(--brand-light);}
+.habit-list li.done .habit-btn{background:var(--brand);color:#fff;}
+.progress{height:10px;border-radius:999px;background:var(--brand-light);overflow:hidden;margin-top:1rem;}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#39b3a8);transition:width .35s ease;}
+.progress-text{font-size:.88rem;color:var(--ink-soft);margin-top:.5rem;}
+
+/* 内容列表 */
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:transform .2s ease,box-shadow .2s ease;
+}
+.article:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.article .meta{font-size:.8rem;color:#7f8f99;display:flex;gap:.7rem;flex-wrap:wrap;}
+.article-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem;}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  font-size:.82rem;padding:.25rem .8rem;cursor:pointer;font-weight:600;transition:all .18s ease;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);}
+.act.liked{background:#ffece6;border-color:#f0b39c;color:#b8492a;}
+.act.saved{background:var(--brand-light);border-color:#a9d3ce;color:var(--brand-dark);}
+.article .excerpt{font-size:.94rem;color:var(--ink-soft);}
+
+/* 评价 */
+.quote{
+  background:linear-gradient(150deg,var(--brand-dark),#1f6f6b);color:#eaf6f4;
+  border-radius:var(--radius);padding:2.2rem;text-align:center;
+}
+.quote p{color:#d6ece9;font-size:1.05rem;max-width:46em;margin:0 auto 1rem;}
+.quote cite{font-style:normal;font-size:.9rem;color:#a9d3ce;}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:none;padding:.95rem 1.1rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{background:#f2f8f7;}
+.faq-q .sign{color:var(--brand);font-weight:800;transition:transform .2s ease;}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;}
+.faq-item.open .faq-a{max-height:20rem;padding-bottom:1rem;}
+.faq-a p{margin:0;font-size:.94rem;}
+
+/* 页脚 */
+.site-footer{background:#12313a;color:#c7dcda;padding:2.6rem 0 1.6rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.6rem;}
+.site-footer a{color:#c7dcda;}
+.site-footer a:hover{color:#fff;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.92rem;}
+.copyright{border-top:1px solid #244a53;margin-top:1.8rem;padding-top:1rem;font-size:.85rem;color:#93b0ae;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:#12313a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .hero-grid{grid-template-columns:1fr;}
+  h1{font-size:1.85rem;}
+}
+@media (max-width:768px){
+  .site-nav ul{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);display:none;padding:.4rem 5%;
+  }
+  .site-nav ul.open{display:flex;}
+  .site-nav li{border-bottom:1px solid #eef4f3;padding:.55rem 0;}
+  .nav-toggle{display:inline-block;}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:2.3rem 0;}
+  h1{font-size:1.6rem;}
+  h2{font-size:1.3rem;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="成长网站首页">
+      <span class="mark">成</span>成长网站
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#habit">今日打卡</a></li>
+        <li><a href="#notes">成长笔记</a></li>
+        <li><a href="#method">方法体系</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">个人成长记录平台</span>
+        <h1>成长网站：把每一次进步都沉淀成可回看的档案</h1>
+        <p class="lead">成长网站为个人与协作团队提供一套完整的成长记录方式：设定目标、拆解行动、每日打卡、每周复盘，让坚持有迹可循，让改变看得见。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#habit">开始今日打卡</a>
+          <a class="btn btn-ghost" href="#features">了解核心能力</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>128 项</b><small>可自定义成长指标</small></div>
+          <div class="stat"><b>4 周</b><small>复盘节奏建议</small></div>
+          <div class="stat"><b>全天候</b><small>多端同步记录</small></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=70" alt="成长网站上记录的目标清单与周计划笔记" loading="lazy" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>成长网站的四大核心能力</h2>
+        <p>围绕“记录—复盘—迭代”的完整闭环，成长网站把抽象的努力变成清晰的数字与文字，帮助用户在日常中稳定推进长期目标。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="能力筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="goal">目标管理</button>
+        <button class="chip" data-filter="habit">习惯养成</button>
+        <button class="chip" data-filter="note">知识沉淀</button>
+        <button class="chip" data-filter="review">复盘分析</button>
+        <div class="search-box">
+          <label for="featureSearch" class="sr-only" style="position:absolute;left:-9999px">搜索成长能力</label>
+          <input id="featureSearch" type="search" placeholder="搜索能力关键词…" autocomplete="off">
+        </div>
+      </div>
+      <div class="grid grid-4" id="featureGrid">
+        <article class="card" data-cat="goal">
+          <div class="icon">🎯</div>
+          <span class="tag">目标管理</span>
+          <h3>目标拆解与里程碑</h3>
+          <p>把年度目标拆成季度、月度与周计划，每个里程碑都标注截止日期与衡量标准，避免计划停留在纸面。</p>
+        </article>
+        <article class="card" data-cat="habit">
+          <div class="icon">📅</div>
+          <span class="tag">习惯养成</span>
+          <h3>习惯打卡连续记录</h3>
+          <p>为阅读、运动、写作、早睡等习惯设置提醒与打卡，连续记录天数自动汇总，让微小的坚持形成惯性。</p>
+        </article>
+        <article class="card" data-cat="note">
+          <div class="icon">📚</div>
+          <span class="tag">知识沉淀</span>
+          <h3>读书与课程笔记库</h3>
+          <p>用结构化模板沉淀读书笔记、课程要点与灵感碎片，支持标签检索，让学到的内容随时能被重新调用。</p>
+        </article>
+        <article class="card" data-cat="review">
+          <div class="icon">📈</div>
+          <span class="tag">复盘分析</span>
+          <h3>周度复盘与趋势图</h3>
+          <p>每周自动生成成长曲线与时间投入分布，用数据发现真正有效的投入方向，为下一步调整提供依据。</p>
+        </article>
+        <article class="card" data-cat="goal">
+          <div class="icon">🧭</div>
+          <span class="tag">目标管理</span>
+          <h3>年度成长地图</h3>
+          <p>以路线图方式呈现全年目标进度，清晰标注已完成、进行中与待启动事项，避免目标之间的相互挤占。</p>
+        </article>
+        <article class="card" data-cat="habit">
+          <div class="icon">⏱️</div>
+          <span class="tag">习惯养成</span>
+          <h3>专注计时与投入统计</h3>
+          <p>番茄计时与专注时段记录联动成长网站的数据面板，直观看到每天真正投入在学习与创作上的时间。</p>
+        </article>
+        <article class="card" data-cat="note">
+          <div class="icon">🔖</div>
+          <span class="tag">知识沉淀</span>
+          <h3>标签分类与双向关联</h3>
+          <p>为每条笔记打上标签并关联相关目标，成长网站自动串联零散想法，形成属于自己的知识网络。</p>
+        </article>
+        <article class="card" data-cat="review">
+          <div class="icon">🪞</div>
+          <span class="tag">复盘分析</span>
+          <h3>成长回顾与月度报告</h3>
+          <p>月末自动汇总打卡率、目标完成度与反思关键词，生成一页可分享的成长回顾，帮助用户持续校准方向。</p>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint" hidden>没有找到匹配的成长能力，换个关键词试试，例如“复盘”“打卡”“笔记”。</p>
+    </div>
+  </section>
+
+  <section id="habit">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>今日成长打卡面板</h2>
+        <p>下面是一份可直接体验的示例清单，点击“完成”即可看到进度变化。真实的成长网站会把所有记录同步到你的个人成长档案中。</p>
+      </div>
+      <div class="panel">
+        <ul class="habit-list" id="habitList">
+          <li><span class="name">晨间 20 分钟阅读</span><button class="habit-btn" type="button">完成</button></li>
+          <li><span class="name">写下当日三件要事</span><button class="habit-btn" type="button">完成</button></li>
+          <li><span class="name">专注学习或练习 45 分钟</span><button class="habit-btn" type="button">完成</button></li>
+          <li><span class="name">晚间 5 分钟复盘记录</span><button class="habit-btn" type="button">完成</button></li>
+        </ul>
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        <p class="progress-text" id="progressText" role="status">今日完成 0 / 4 项，坚持记录就是成长的开始。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>成长笔记精选</h2>
+        <p>来自成长网站用户的真实记录片段，涵盖学习方法、习惯维护与阶段性复盘，读一读别人的路径，也许能找到自己的答案。</p>
+      </div>
+      <div class="grid grid-3">
+
+        <article class="article" data-id="a1">
+          <span class="tag">学习方法</span>
+          <h3>用“最小可行行动”启动长期目标</h3>
+          <p class="excerpt">把“我要读完 24 本书”改写成“每天读 10 页”，目标立刻变得可以执行。成长网站把这套思路放进目标拆解工具里，降低了开始的门槛。</p>
+          <div class="meta"><span>2026-12-18</span><span>阅读约 4 分钟</span></div>
+          <div class="article-actions">
+            <button class="act like" type="button" data-count="36">👍 36</button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-id="a2">
+          <span class="tag">习惯养成</span>
+          <h3>连续打卡断了三天，如何重新开始</h3>
+          <p class="excerpt">中断并不等于失败。把记录重点从“连续天数”换成“本月完成率”，心态会松弛很多，回归节奏也更容易。</p>
+          <div class="meta"><span>2026-12-12</span><span>阅读约 3 分钟</span></div>
+          <div class="article-actions">
+            <button class="act like" type="button" data-count="52">👍 52</button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-id="a3">
+          <span class="tag">阶段复盘</span>
+          <h3>季度复盘该问自己的五个问题</h3>
+          <p class="excerpt">哪些投入带来了真实改变？哪些计划该被删掉？用一份结构化问题清单，让季度复盘从感叹走向决策。</p>
+          <div class="meta"><span>2026-12-06</span><span>阅读约 5 分钟</span></div>
+          <div class="article-actions">
+            <button class="act like" type="button" data-count="28">👍 28</button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-id="a4">
+          <span class="tag">知识管理</span>
+          <h3>笔记不是收藏，而是持续的二次表达</h3>
+          <p class="excerpt">只收藏不复述，知识很难留下来。用一句话概括核心观点，再补一个自己的例子，笔记才真正属于你。</p>
+          <div class="meta"><span>2026-11-29</span><span>阅读约 4 分钟</span></div>
+          <div class="article-actions">
+            <button class="act like" type="button" data-count="41">👍 41</button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-id="a5">
+          <span class="tag">学习方法</span>
+          <h3>刻意练习的三要素：反馈、难度、重复</h3>
+          <p class="excerpt">没有反馈的重复只是在消耗时间。把练习拆成小块，每次只针对一个薄弱点，进步会更明显。</p>
+          <div class="meta"><span>2026-11-21</span><span>阅读约 4 分钟</span></div>
+          <div class="article-actions">
+            <button class="act like" type="button" data-count="33">👍 33</button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">分享</button>
+          </div>
+        </article>
+
+        <article class="article" data-id="a6">
+          <span class="tag">阶段复盘</span>
+          <h3>月度成长报告的设计思路</h3>
+          <p class="excerpt">一份好的成长报告应当回答三个问题：完成了什么、卡在哪里、下个月准备调整什么。数据只是引子，反思才是重点。</p>
+          <div class="meta"><span>2026-11-15</span><span>阅读约 6 分钟</span></div>
+          <div class="article-actions">
+            <button class="act like" type="button" data-count="19">👍 19</button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">分享</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>成长网站的方法体系</h2>
+        <p>我们相信可持续的成长来自三个层面的配合：清晰的方向、可执行的小步，以及稳定的回顾。成长网站把这三件事固化为流程。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>第一步：确定方向</h3>
+          <p>先回答“我想在一年后成为什么样的人”，再把它写成三到五个可衡量的目标。成长网站的目标面板会提示你为每个目标补上衡量方式与时间范围。</p>
+        </div>
+        <div class="card">
+          <h3>第二步：拆成行动</h3>
+          <p>目标再动人也不会自动发生。把每个目标拆成每周能完成的小任务，并为它们配置对应习惯，让日常行动与长期方向对齐。</p>
+        </div>
+        <div class="card">
+          <h3>第三步：定期复盘</h3>
+          <p>每周花十五分钟回顾完成情况与阻碍，每月做一次更完整的总结。复盘不是为了追究，而是为了把有效的方法延续下去。</p>
+        </div>
+      </div>
+      <div class="quote" style="margin-top:1.6rem">
+        <p>“真正让人进步的，不是一次漂亮的冲刺，而是把努力记录下来、定期回看、持续微调的那份耐心。成长网站想做的，就是帮你留住这份耐心。”</p>
+        <cite>—— 成长网站内容团队</cite>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>关于成长网站的使用方式、记录方式与数据归属，这里整理了一些高频疑问。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">成长网站适合哪些人使用？<span class="sign">+</span></button>
+          <div class="faq-a"><p>适合希望系统记录自我提升过程的学生、职场人、自由创作者与小型协作团队。只要你有想坚持的目标或习惯，成长网站都可以用来承载记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">记录的数据能否导出与备份？<span class="sign">+</span></button>
+          <div class="faq-a"><p>可以。成长网站支持将目标、打卡记录与笔记导出为通用格式，也可开启定期备份，方便你在更换设备时完整迁移自己的成长档案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">每天需要花多少时间记录？<span class="sign">+</span></button>
+          <div class="faq-a"><p>日常记录通常只需一到三分钟：勾选完成的习惯、写下一句反思即可。较完整的复盘建议每周一次，控制在十五分钟以内，长期坚持比单次时长更重要。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">团队成员如何共同使用成长网站？<span class="sign">+</span></button>
+          <div class="faq-a"><p>你可以创建小组空间，邀请成员共享既定目标与里程碑，成员各自维护自己的打卡记录，小组面板会汇总整体进度，适合学习小组与项目团队使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">打卡中断后会被清零吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>不会。成长网站会保留全部历史记录，连续天数中断只影响连续统计，月度与年度完成率仍然完整呈现，方便你从更长的尺度看待自己的坚持。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>成长网站</h3>
+        <p style="color:#a9c3c1">成长网站是一个面向个人与团队的成长记录平台，聚焦目标管理、习惯养成与复盘沉淀，帮助用户把努力变成可回看的成长档案。</p>
+      </div>
+      <div>
+        <h3>快速了解</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#habit">今日打卡</a></li>
+          <li><a href="#notes">成长笔记</a></li>
+          <li><a href="#method">方法体系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">返回页首</a></li>
+          <li>成长顾问：工作日 9:00–18:00</li>
+          <li>反馈邮箱：hello@chengzhang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 成长网站 · 个人成长记录与习惯养成平台</span>
+      <span>让每一次坚持，都留下痕迹</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "成长网站",
+  "url": "https://www.chengzhang.example/",
+  "description": "成长网站是为个人与团队打造的成长记录平台，提供目标管理、习惯打卡、周复盘与阅读笔记，帮助用户沉淀可回看的成长档案。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "成长网站",
+    "url": "https://www.chengzhang.example/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  if(navToggle && siteNav){
+    navToggle.addEventListener('click', function(){
+      var ul = siteNav.querySelector('ul');
+      var open = ul.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        siteNav.querySelector('ul').classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+    document.addEventListener('click', function(e){
+      if(!siteNav.contains(e.target) && e.target !== navToggle){
+        siteNav.querySelector('ul').classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 能力标签筛选 + 搜索 */
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var cards = document.querySelectorAll('#featureGrid .card');
+  var search = document.getElementById('featureSearch');
+  var emptyHint = document.getElementById('emptyHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = card.textContent.toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    emptyHint.hidden = visible > 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  /* 打卡进度 */
+  var habitList = document.getElementById('habitList');
+  var progressBar = document.getElementById('progressBar');
+  var progressText = document.getElementById('progressText');
+  var items = habitList.querySelectorAll('li');
+
+  function updateProgress(){
+    var done = habitList.querySelectorAll('li.done').length;
+    var total = items.length;
+    progressBar.style.width = (done / total * 100) + '%';
+    if(done === total){
+      progressText.textContent = '今日 ' + done + ' / ' + total + ' 项全部完成，成长档案已记录本次打卡。';
+    } else {
+      progressText.textContent = '今日完成 ' + done + ' / ' + total + ' 项，坚持记录就是成长的开始。';
+    }
+  }
+  habitList.addEventListener('click', function(e){
+    if(e.target.classList.contains('habit-btn')){
+      var li = e.target.closest('li');
+      var isDone = li.classList.toggle('done');
+      e.target.textContent = isDone ? '已完成' : '完成';
+      if(isDone) e.target.setAttribute('aria-pressed','true');
+      else e.target.removeAttribute('aria-pressed');
+      updateProgress();
+    }
+  });
+  updateProgress();
+
+  /* 点赞 / 收藏 / 分享 */
+  document.querySelectorAll('.article').forEach(function(article){
+    var likeBtn = article.querySelector('.like');
+    var saveBtn = article.querySelector('.save');
+    var shareBtn = article.querySelector('.share');
+
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var liked = likeBtn.classList.toggle('liked');
+        var base = parseInt(likeBtn.dataset.count, 10) || 0;
+        var num = liked ? base + 1 : base;
+        likeBtn.innerHTML = '👍 ' + num;
+      });
+    }
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var saved = saveBtn.classList.toggle('saved');
+        saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+        showToast(saved ? '已加入你的成长收藏夹' : '已取消收藏');
+      });
+    }
+    if(shareBtn){
+      shareBtn.addEventListener('click', function(){
+        var title = article.querySelector('h3') ? article.querySelector('h3').textContent : '成长笔记';
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText('【成长网站】' + title + ' — 记录每一次进步')
+            .then(function(){ showToast('链接已复制，可粘贴分享给朋友'); })
+            .catch(function(){ showToast('分享内容：' + title); });
+        } else {
+          showToast('分享内容：' + title);
+        }
+      });
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
