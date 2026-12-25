@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的世界美女_我的世界美女皮肤_我的世界美女角色设计</title>
+<meta name="description" content="我的世界美女专题站：分享我的世界美女皮肤、角色外观与像素风造型设计，含皮肤包推荐、配色解析与创作灵感，帮助玩家打造独特方块的我的世界美女角色。">
+<meta name="keywords" content="我的世界美女,我的世界美女皮肤,我的世界美女角色设计">
+<meta name="theme-color" content="#3b3f8c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233b3f8c'/%3E%3Cpath d='M8 8h6v6H8zM18 8h6v6h-6zM8 18h6v6H8zM18 18h6v6h-6z' fill='%23f2c14e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#3b3f8c;
+  --brand-2:#6a5acd;
+  --accent:#f2a65a;
+  --accent-2:#ffd166;
+  --ink:#1f2233;
+  --ink-soft:#4a4e69;
+  --line:#d8dbf0;
+  --bg:#f4f5fb;
+  --card:#ffffff;
+  --ok:#2e9e6b;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(59,63,140,.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:focus-visible,button:focus-visible,input:focus-visible,.chip:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;
+}
+.wrap{width:94%;max-width:1120px;margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:64px;}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+  padding:.35rem .2rem;
+}
+.logo-mark{
+  width:26px;height:26px;border-radius:6px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:var(--accent-2);font-size:.72rem;font-weight:700;
+}
+nav{margin-left:auto;}
+.nav-list{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+.nav-list a{
+  display:block;padding:.5rem .8rem;border-radius:999px;
+  color:var(--ink-soft);font-size:.95rem;transition:.2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#eaecfb;color:var(--brand);}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.55rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle:active{transform:scale(.97);}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1000px 420px at 88% -10%, rgba(106,90,205,.28), transparent 60%),
+    linear-gradient(150deg,#eceefa 0%,#f7f8ff 55%,#eef1ff 100%);
+  border-bottom:1px solid var(--line);
+  padding:3.2rem 0 2.8rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;}
+.hero h1{font-size:2.15rem;line-height:1.3;margin:.2rem 0 .8rem;letter-spacing:.5px;}
+.hero h1 span{color:var(--brand);}
+.hero .lead{color:var(--ink-soft);font-size:1.02rem;max-width:36rem;}
+.eyebrow{
+  display:inline-block;background:#e3e6fa;color:var(--brand);
+  padding:.25rem .75rem;border-radius:999px;font-size:.82rem;font-weight:600;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+.btn{
+  display:inline-block;padding:.65rem 1.25rem;border-radius:10px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.2s;font-size:.95rem;
+}
+.btn-primary{background:var(--brand);color:#fff;}
+.btn-primary:hover{background:#2f3374;transform:translateY(-2px);box-shadow:var(--shadow);}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);}
+.hero-art{
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:#fff;
+}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+/* generic sections */
+section{padding:3rem 0;}
+.section-head{max-width:44rem;margin-bottom:1.6rem;}
+.section-head h2{font-size:1.5rem;margin:0 0 .5rem;}
+.section-head p{color:var(--ink-soft);margin:0;}
+.tag-note{font-size:.85rem;color:var(--ink-soft);}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.38rem .95rem;font-size:.88rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;align-items:center;}
+.search-row input{
+  flex:1 1 220px;min-width:0;padding:.6rem .9rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-row input::placeholder{color:#9aa0c0;}
+.result-count{font-size:.85rem;color:var(--ink-soft);}
+
+/* cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfc5ee;}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{font-size:1.05rem;margin:0;}
+.card-body p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.1rem;}
+.pill{
+  font-size:.75rem;background:#eef0fb;color:var(--brand);border-radius:999px;
+  padding:.16rem .65rem;border:1px solid #e0e3f7;
+}
+.card-foot{
+  margin-top:auto;display:flex;align-items:center;gap:.5rem;
+  padding-top:.4rem;border-top:1px dashed var(--line);
+}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.32rem .7rem;font-size:.82rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);}
+.icon-btn.liked{background:#fff2e0;border-color:var(--accent);color:#b96a1d;}
+.icon-btn.saved{background:#e6f6ee;border-color:var(--ok);color:#1f7a52;}
+.copy-btn{margin-left:auto;}
+.empty-note{
+  grid-column:1/-1;padding:2rem;text-align:center;color:var(--ink-soft);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* palette section */
+.palette-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 2px 10px rgba(59,63,140,.05);
+}
+.panel h3{margin:.1rem 0 .6rem;font-size:1.08rem;}
+.panel p{margin:0 0 .7rem;color:var(--ink-soft);font-size:.94rem;}
+.swatches{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;}
+.swatch{
+  width:52px;height:52px;border-radius:10px;border:1px solid rgba(31,34,51,.12);
+  display:grid;place-items:end center;font-size:.68rem;color:#fff;padding-bottom:4px;
+}
+.swatch.dark-text{color:#1f2233;}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;}
+.steps li{
+  display:flex;gap:.7rem;align-items:flex-start;font-size:.94rem;color:var(--ink-soft);
+}
+.steps .num{
+  flex:0 0 26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;
+}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .9rem;
+  transition:border-color .2s;
+}
+details[open]{border-color:#bfc5ee;}
+summary{
+  cursor:pointer;padding:.8rem 0;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{
+  content:"＋";color:var(--brand);font-weight:700;font-size:1.05rem;transition:transform .2s;
+}
+details[open] summary::after{content:"－";}
+details p{margin:0 0 .9rem;font-size:.93rem;color:var(--ink-soft);}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand),#4c4fa3 55%,var(--brand-2));
+  color:#fff;border-radius:18px;padding:2.2rem 1.6rem;text-align:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:1.45rem;}
+.cta p{margin:0 auto 1.2rem;max-width:38rem;color:#e6e8ff;font-size:.96rem;}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.14);}
+
+/* footer */
+.site-footer{
+  margin-top:2.5rem;background:#22243f;color:#c9cde8;padding:2.2rem 0 1.4rem;font-size:.9rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.4rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .6rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+.site-footer a{color:#c9cde8;}
+.site-footer a:hover{color:var(--accent-2);}
+.footer-bottom{
+  margin-top:1.6rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#9aa0c0;font-size:.83rem;
+}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);
+  background:#1f2233;color:#fff;padding:.6rem 1.1rem;border-radius:10px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.28s;z-index:90;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+#toTop{
+  position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;
+  cursor:pointer;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);z-index:80;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{background:var(--brand);color:#fff;}
+
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .hero h1{font-size:1.85rem;}
+}
+@media (max-width:768px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero{padding:2.2rem 0 2rem;}
+  .hero h1{font-size:1.55rem;}
+  .palette-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .nav-toggle{display:inline-block;}
+  nav{margin-left:0;width:100%;}
+  .site-header .header-inner{flex-wrap:wrap;padding:.5rem 0;}
+  .nav-list{
+    display:none;flex-direction:column;gap:.15rem;width:100%;
+    padding:.4rem 0 .7rem;border-top:1px solid var(--line);margin-top:.3rem;
+  }
+  .nav-list.open{display:flex;}
+  .nav-list a{padding:.6rem .5rem;border-radius:8px;}
+  .site-header{position:sticky;}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr;}
+  section{padding:2.2rem 0;}
+  .btn{width:100%;text-align:center;}
+  .hero-actions{gap:.6rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="我的世界美女 首页">
+      <span class="logo-mark">MV</span>我的世界美女
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#skin">皮肤档案</a></li>
+        <li><a href="#design">设计解析</a></li>
+        <li><a href="#news">创作动态</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入共创</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">方块世界的高颜值角色集</span>
+        <h1>我的世界美女<span>皮肤与角色设计</span>灵感库</h1>
+        <p class="lead">这里聚合了高质量的我的世界美女皮肤设定、像素配色方案与角色外观解析。无论你是想为自己的存档换一位亮眼的角色，还是打算亲手绘制一套我的世界美女皮肤，都能在下面的档案里找到可复用的细节与思路。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#skin">浏览皮肤档案</a>
+          <a class="btn btn-ghost" href="#design">学习设计方法</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=900&q=70" alt="我的世界美女角色在方块场景中的皮肤外观展示" loading="eager" onerror="this.style.display='none'">
+      </figure>
+    </div>
+  </section>
+
+  <section id="skin" aria-labelledby="skin-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skin-title">精选我的世界美女皮肤档案</h2>
+        <p>每一套皮肤都围绕服饰、发型与配色做了像素级标注。可以按风格筛选，也可以直接输入关键词查找你想看的我的世界美女造型。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="skinSearch" class="tag-note">搜索皮肤：</label>
+        <input id="skinSearch" type="search" placeholder="例如：校园、古风、冬日、精灵" aria-label="搜索我的世界美女皮肤">
+        <span class="result-count" id="resultCount" aria-live="polite">共 6 套</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="风格筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="校园">校园</button>
+        <button class="chip" data-filter="古风">古风</button>
+        <button class="chip" data-filter="冬日">冬日</button>
+        <button class="chip" data-filter="奇幻">奇幻</button>
+      </div>
+
+      <div class="grid" id="skinGrid">
+        <article class="card" data-tags="校园 清新">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=70" alt="我的世界美女校园风皮肤，浅蓝校服与短发造型" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef0fb%22/%3E%3C/svg%3E'">
+          <div class="card-body">
+            <h3>清空蓝校园皮肤</h3>
+            <p>以浅蓝与白色为主色的校园风格造型，短发轮廓干净，裙摆处用两格深蓝收边，远景辨识度很高。</p>
+            <div class="meta"><span class="pill">校园</span><span class="pill">清新</span><span class="pill">低饱和</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" data-count="128" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="num">128</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              <button class="icon-btn copy-btn" data-copy="清空蓝校园皮肤">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="古风 水墨">
+          <img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=800&q=70" alt="我的世界美女古风皮肤，水墨色系长裙与盘发细节" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef0fb%22/%3E%3C/svg%3E'">
+          <div class="card-body">
+            <h3>烟雨墨色古风</h3>
+            <p>墨青与月白双色过渡，袖口用三格浅灰留白模拟晕染。盘发与发簪在头部贴图中占两行，近看层次丰富。</p>
+            <div class="meta"><span class="pill">古风</span><span class="pill">水墨</span><span class="pill">长裙</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" data-count="96" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="num">96</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              <button class="icon-btn copy-btn" data-copy="烟雨墨色古风">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="冬日 暖色">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=70" alt="我的世界美女冬日皮肤，毛领外套与暖橙围巾配色" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef0fb%22/%3E%3C/svg%3E'">
+          <div class="card-body">
+            <h3>暖橙围巾冬日</h3>
+            <p>奶白外套搭配暖橙围巾，是雪地场景中最容易被记住的我的世界美女皮肤之一。腿部用深灰收束，避免整体过亮。</p>
+            <div class="meta"><span class="pill">冬日</span><span class="pill">暖色</span><span class="pill">毛领</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" data-count="143" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="num">143</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              <button class="icon-btn copy-btn" data-copy="暖橙围巾冬日">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="奇幻 精灵">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=70" alt="我的世界美女奇幻精灵皮肤，紫色长发与晶石纹饰" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef0fb%22/%3E%3C/svg%3E'">
+          <div class="card-body">
+            <h3>紫晶林间精灵</h3>
+            <p>紫罗兰长发与青绿晶石纹饰形成互补对比，耳侧延长两格表示尖耳。适合搭配森林与山谷主题的地图使用。</p>
+            <div class="meta"><span class="pill">奇幻</span><span class="pill">精灵</span><span class="pill">紫绿撞色</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" data-count="211" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="num">211</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              <button class="icon-btn copy-btn" data-copy="紫晶林间精灵">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="校园 运动">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=70" alt="我的世界美女运动风皮肤，红色外套与高马尾造型" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef0fb%22/%3E%3C/svg%3E'">
+          <div class="card-body">
+            <h3>曜红高马尾运动</h3>
+            <p>高马尾与红色外套构成鲜明的剪影，袖口白色条纹在奔跑与跳跃时最显眼，是一套强调动感的我的世界美女皮肤。</p>
+            <div class="meta"><span class="pill">校园</span><span class="pill">运动</span><span class="pill">高马尾</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" data-count="87" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="num">87</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              <button class="icon-btn copy-btn" data-copy="曜红高马尾运动">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="奇幻 星夜">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=70" alt="我的世界美女星夜主题皮肤，深蓝斗篷与金色星纹" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23eef0fb%22/%3E%3C/svg%3E'">
+          <div class="card-body">
+            <h3>星夜斗篷法师</h3>
+            <p>深蓝斗篷配金色星纹，暗色基底让夜间场景中的发光细节更突出。帽檐与肩部的对角线纹理值得单独临摹。</p>
+            <div class="meta"><span class="pill">奇幻</span><span class="pill">星夜</span><span class="pill">斗篷</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" data-count="174" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="num">174</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">收藏</button>
+              <button class="icon-btn copy-btn" data-copy="星夜斗篷法师">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="design" aria-labelledby="design-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="design-title">我的世界美女皮肤的设计解析</h2>
+        <p>好的我的世界美女皮肤并不依赖堆叠细节，而是先把轮廓和色块关系理顺，再在有限的像素格里加入记忆点。</p>
+      </div>
+
+      <div class="palette-grid">
+        <div class="panel">
+          <h3>先定色板，再谈细节</h3>
+          <p>建议从三到四种主色开始：一种肤色基底、一种发色、一到两种服装色。再补一个高对比的强调色，用于眼睛、饰物或围巾。色板一旦确定，整张皮肤的一致性就有了保障。</p>
+          <div class="swatches" aria-label="推荐配色示例">
+            <div class="swatch" style="background:#3b3f8c">主色</div>
+            <div class="swatch" style="background:#6a5acd">辅色</div>
+            <div class="swatch" style="background:#f2a65a">强调</div>
+            <div class="swatch" style="background:#e8dfd3" class="dark-text">肤色</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>像素比例的三条经验</h3>
+          <p>头部只有八乘八的正面空间，眼睛通常占两格宽，间距一格最自然；发型靠顶部与两侧的阶梯轮廓区分性别与性格；服装层次尽量用同一色系的深浅差表达，而不是增加新颜色。</p>
+          <div class="swatches" aria-label="服装层次示意">
+            <div class="swatch dark-text" style="background:#dfe3f7">浅</div>
+            <div class="swatch" style="background:#8e93c9">中</div>
+            <div class="swatch" style="background:#3b3f8c">深</div>
+          </div>
+        </div>
+
+        <div class="panel" style="grid-column:1/-1">
+          <h3>四步完成一套我的世界美女皮肤</h3>
+          <ol class="steps">
+            <li><span class="num">1</span><span><strong>轮廓草稿：</strong>先在空白模板上画出正面、背面与侧面的剪影，确认角色在远处奔跑时依然能被一眼认出。</span></li>
+            <li><span class="num">2</span><span><strong>色板铺底：</strong>用平涂方式填充大面积区域，保持明暗差不超过两级，避免近看时出现脏色。</span></li>
+            <li><span class="num">3</span><span><strong>局部记忆点：</strong>只保留一到两个高对比装饰，例如发饰、围巾或斗篷星纹，让角色的辨识度集中在面部附近。</span></li>
+            <li><span class="num">4</span><span><strong>场景验证：</strong>把皮肤放进白天、黄昏与夜晚三种光照下预览，修正过暗或过亮的像素，最终导出为可用的皮肤文件。</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="news-title">创作动态与灵感速递</h2>
+        <p>皮肤圈每月都会出现新的配色潮流。以下记录近期值得关注的我的世界美女创作方向与社区观察。</p>
+      </div>
+      <div class="palette-grid">
+        <div class="panel">
+          <h3>趋势一：低饱和的自然色回归</h3>
+          <p>今年冬季的我的世界美女皮肤明显减少了高亮纯色，灰绿、雾蓝与奶白成为主流。这类配色在雪原与森林场景中更加耐看，也更适合搭配光影效果。</p>
+        </div>
+        <div class="panel">
+          <h3>趋势二：头饰成为新的辨识符号</h3>
+          <p>发卡、贝雷帽与耳饰的像素表达越来越细，部分创作者会把头饰做成独立图层，方便玩家在同一套我的世界美女角色上切换季节造型。</p>
+        </div>
+        <div class="panel">
+          <h3>趋势三：角色的故事化命名</h3>
+          <p>越来越多皮肤开始附带简短的角色设定，比如身份、常驻场景与配色来源。命名清晰的作品更容易被玩家记住，也便于在地图或服务器中形成系列感。</p>
+        </div>
+        <div class="panel">
+          <h3>趋势四：多肤色与多元轮廓</h3>
+          <p>创作者开始尝试更丰富的肤色层次与发型结构，让我的世界美女角色不再局限于单一面孔。记录每一套皮肤使用的肤色色值，已经成为不少人的创作习惯。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">关于我的世界美女的常见问答</h2>
+        <p>整理了新手在挑选与制作我的世界美女皮肤时最常遇到的问题，点击即可展开查看。</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>新手应该从哪一类我的世界美女皮肤开始尝试？</summary>
+          <p>建议从色彩数量少的校园或运动风入手。这类造型以大色块为主，对像素细节要求不高，容易在短时间内看到完整效果，然后再逐步增加头饰与纹样。</p>
+        </details>
+        <details>
+          <summary>同一套皮肤在不同光照下颜色差异很大怎么办？</summary>
+          <p>把最亮的颜色控制在色板中占比不超过两成，并避免在面部使用纯白。夜间场景可以适度加深衣物，并保留一处高对比的小面积装饰来维持角色辨识度。</p>
+        </details>
+        <details>
+          <summary>我的世界美女皮肤的头部与身体模板需要注意什么？</summary>
+          <p>注意各面的朝向与镜像关系，左右不对称的装饰要预先确定方向。完成后再检查手臂、腿部各面的接缝，确保在侧身或跳跃时不会出现明显错位。</p>
+        </details>
+        <details>
+          <summary>适合搭配我的世界美女皮肤的地图风格有哪些？</summary>
+          <p>校园与运动风适合现代城镇与跑道地图，古风长裙适合庭院与山水建筑，冬日造型适合雪原，奇幻精灵与星夜斗篷则更适合森林、洞穴和夜间主题场景。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="join-title">把你的我的世界美女作品加入档案</h2>
+        <p>我们长期征集原创我的世界美女皮肤与设计笔记。提交你的色板、轮廓草稿与场景预览，就有机会出现在下一期的皮肤档案中。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="submitBtn" style="background:#fff;color:#3b3f8c">投稿入口</button>
+          <a class="btn btn-ghost" href="#skin">返回皮肤档案</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>我的世界美女</h3>
+      <p>专注收集与解析我的世界美女皮肤、像素配色与角色外观设计，为方块世界的玩家提供长期可用的创作参考。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#skin">皮肤档案</a></li>
+        <li><a href="#design">设计解析</a></li>
+        <li><a href="#news">创作动态</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>内容方向</h3>
+      <ul>
+        <li><a href="#design">我的世界美女皮肤配色</a></li>
+        <li><a href="#skin">我的世界美女角色造型</a></li>
+        <li><a href="#news">像素风我的世界美女观察</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 我的世界美女 · 皮肤档案与设计灵感库</span>
+    <span>内容仅作创作参考与学习交流</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"我的世界美女",
+  "url":"https://www.example.com/minecraft-beauty",
+  "inLanguage":"zh-CN",
+  "description":"我的世界美女皮肤与角色设计灵感库，包含皮肤档案、配色解析与创作动态。",
+  "publisher":{
+    "@type":"Organization",
+    "name":"我的世界美女",
+    "logo":"https://www.example.com/logo.png"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'), tId;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tId);
+    tId=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle'), navList=document.getElementById('navList');
+  toggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'收起':'菜单';
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      navList.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='菜单';
+    }
+  });
+
+  /* 筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#skinGrid .card');
+  var search=document.getElementById('skinSearch');
+  var count=document.getElementById('resultCount');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=search.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=card.textContent.toLowerCase();
+      var okTag=(currentFilter==='all')||tags.indexOf(currentFilter)>-1;
+      var okKw=(kw==='')||text.indexOf(kw)>-1||tags.toLowerCase().indexOf(kw)>-1;
+      var show=okTag&&okKw;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    count.textContent='共 '+visible+' 套';
+    var empty=document.getElementById('emptyNote');
+    if(visible===0){
+      if(!empty){
+        empty=document.createElement('div');
+        empty.className='empty-note';
+        empty.id='emptyNote';
+        empty.textContent='没有找到匹配的我的世界美女皮肤，换一个关键词或风格试试。';
+        document.getElementById('skinGrid').appendChild(empty);
+      }
+    }else if(empty){
+      empty.remove();
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input',applyFilter);
+
+  /* 点赞、收藏、复制 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var numEl=btn.querySelector('.num');
+      var n=parseInt(numEl.textContent,10);
+      var liked=btn.classList.toggle('liked');
+      numEl.textContent=liked?n+1:n;
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      showToast(liked?'已为这套皮肤点赞':'已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'已收藏':'收藏';
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      showToast(saved?'已收藏到我的清单':'已取消收藏');
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var name=btn.getAttribute('data-copy')||'';
+      var link=location.href.split('#')[0]+'#skin';
+      var done=function(){showToast('已复制「'+name+'」的分享链接');};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done,function(){showToast('复制失败，请手动复制地址');});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=link;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done();}catch(e){showToast('复制失败，请手动复制地址');}
+        ta.remove();
+      }
+    });
+  });
+
+  /* 投稿入口 */
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    showToast('投稿通道已开启，欢迎分享你的我的世界美女作品');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
